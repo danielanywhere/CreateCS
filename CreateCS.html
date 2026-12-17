@@ -621,7 +621,9 @@ const left = (str, n) => str.slice(0, n);
 	function addMethodContent(methodName,
   dataType, methodDescription, params, returns = "")
 	{
-		//	TODO: Parse the Params and Document them Automatically.
+		//	TODO: Parse the params and document them automatically.
+		var returnType = "";
+
 		addText("/// <summary>");
 		newLine();
 		addText(`/// ${methodDescription}`);
@@ -657,7 +659,13 @@ const left = (str, n) => str.slice(0, n);
 			}
 			else
 			{
-				addText(`return new ${dataType}();`);
+				returnType = dataType.replace(/\b(public|protected|private)\b/g, "");
+				returnType = returnType.replace(/\bstatic\b/g, "");
+				returnType = returnType.replace(/\boverride\b/g, "");
+				returnType = returnType.replace(/\s{4}/g, " ");
+				returnType = returnType.replace(/\s{3}/g, " ");
+				returnType = returnType.replace(/\s{2}/g, " ").trim();
+				addText(`return new ${returnType}();`);
 			}
 			decIndent();
 		}
